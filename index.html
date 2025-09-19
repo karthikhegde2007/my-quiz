@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Creative Attractive Quiz - 114 Questions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0; padding: 2em;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .quiz-container {
+    background: #1e1e2f;
+    padding: 2em 3em;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    text-align: center;
+  }
+
+  #startBtnWrapper button,
+  #questionBox button,
+  #reviewBox button {
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    border: none;
+    padding: 0.75em 2em;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(255, 126, 95, 0.5);
+    transition: all 0.3s ease;
+    margin-top: 1.5em;
+  }
+
+  #startBtnWrapper button:hover,
+  #questionBox button:hover,
+  #reviewBox button:hover {
+    box-shadow: 0 8px 25px rgba(255, 126, 95, 0.8);
+    transform: scale(1.05);
+  }
+
+  .timer,
+  .progress {
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-bottom: 1em;
+    letter-spacing: 0.05em;
+  }
+
+  .question {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 1.5em;
+    line-height: 1.3;
+  }
+
+  .options label {
+    display: block;
+    background: #2a2a40;
+    border-radius: 30px;
+    padding: 0.75em 1.5em;
+    margin: 0.6em auto;
+    font-size: 1.1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    max-width: 400px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  }
+
+  .options label:hover {
+    background-color: #ff7e5f;
+    transform: scale(1.05);
+  }
+
+  input[type="radio"] {
+    display: none;
+  }
+
+  input[type="radio"]:checked + label {
+    background-color: #ff7e5f;
+    box-shadow: 0 6px 20px rgba(255, 126, 95, 0.7);
+    color: white;
+  }
+
+  .result {
+    font-size: 1.6em;
+    margin-bottom: 1.5em;
+    font-weight: 700;
+    color: #feb47b;
+  }
+
+  .review hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 1.5em 0;
+  }
+
+  .review div {
+    font-size: 1.05em;
+    margin-bottom: 0.8em;
+  }
+
+  .correct {
+    color: #3ae374;
+    font-weight: 600;
+  }
+
+  .wrong {
+    color: #ff6b6b;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-container" id="quizContainer">
+  <div id="startBtnWrapper">
+    <button id="startBtn" onclick="startQuiz()">Start Quiz</button>
+  </div>
+  <div class="timer" id="timer" style="display:none;"></div>
+  <div class="progress" id="progress" style="display:none;"></div>
+  <div id="questionBox" style="display:none;"></div>
+  <div id="reviewBox" class="review" style="display:none;"></div>
+</div>
+
+<script>
+const questions = [
+  {question:"Which of the following is not a feature of a village?", options:["Less population","Less diversity","Impersonal relationship","Predominance of primary sector and allied activities"], answer:2},
+  {question:"Which among the following is not a form of diversity in India?", options:["Geographical diversity","Linguistic diversity","Religious diversity","None of the above"], answer:3},
+  {question:"Caste is not an ......................", options:["Endogamous system","Hereditary system","Hierarchical system","Exogamous system"], answer:3},
+  {question:"Marriage of one man with several sisters is called .......................", options:["Monogamous marriage","Sororal polygyny","Non-Sororal polygyny","Levirate"], answer:1},
+  {question:"The Hindu Marriage Act was enacted in the year .......................", options:["1945","1955","1965","1975"], answer:1},
+  {question:"History of Human Marriage is written by .....................", options:["Malinowski","Westermarck","A.R. Desai","S.C. Dube"], answer:1},
+  {question:"More women and less men may lead to ..................", options:["Polygamy","Polygyny","Polyandry","None of the above"], answer:2},
+  {question:"Which among the following is not an endogamous group?", options:["Caste","Varna","Gotra","Religion"], answer:3},
+  {question:"Kinship relations established through blood is called ......................", options:["Affinal","Conjugal","Consanguineous","None of the above"], answer:2},
+  {question:"Marriage of high caste man with a low caste woman is called.......................", options:["Hypogamy","Hypergamy","Monogamy","Endogamy"], answer:0},
+  {question:"When a man marries the sister of his death wife, it is called......................", options:["Exogamy","Endogamy","Sororate","Levirate"], answer:2},
+  {question:"Which of the following factors may bring changes in marriage system?", options:["Traditional values","Customs","Folkways","Modern education"], answer:3},
+  {question:"Private property in land introduced in India during ..................", options:["Ancient period","Medieval period","British period","After Independence"], answer:2},
+  {question:"Fragmentation of land may not lead to .......................", options:["Less yielding","Poverty","Higher production","Growth of indebtedness"], answer:2},
+  {question:"The example of non-cultivating owners of land is .........................", options:["Absentee landlord","Farmers","Peasants","None of the above"], answer:0},
+  {question:"The full form of OBC is........................", options:["Other Backward Class","Other Backward Caste","Over Backward Class","Over Backward Caste"], answer:0},
+  {question:"Common territory is a feature of ............................", options:["SC","ST","OBC","All of the above"], answer:3},
+  {question:"Geographical isolation is a problem for ..............................", options:["Caste","Class","Tribe","Religion"], answer:2},
+  {question:"Which of the following statement is NOT correct about Pradhan Mantra Kaushal Vikas Yojna?", options:["It was launched in March 2015.","It will be implemented by the ministry of skill development and entrepreneurship.","It will provide training to 300 million youths.","It will focus on the class X and class XII students."], answer:3},
+  {question:"Launching of Sansad Adarsh Gram Yojna is related to the................", options:["Vallabh Bhai Patel","Deen Dayal Upadhyay","Mahatma Gandhi","Jai Prakash Narayan"], answer:3},
+  {question:"Jawahar Gram Samriddhi Yojna was launched in...................", options:["1999","2001","1996","1995"], answer:1},
+  {question:"TRYSEM a Programme made for the", options:["Employment to Rural youths","Employment to Urban youths","Development of nutrition intake in the food of poor of the country.","Providing road connectivity to the villages"], answer:0},
+  {question:"When National Horticulture Mission was launched?", options:["2001","2010","2005","2007"], answer:1},
+  {question:"A scientific distinction between rural and urban community can be made on the basis of ..........", options:["density of population","area covered","occupation followed by people.","None of these"], answer:0},
+  {question:"Industrialization weakens the ......................", options:["Role of religion in social life","Fathers authority in the family","Caste system","All of these"], answer:3},
+  {question:"Unlike village community, urban society lacks in .............................", options:["Secondary social control","Social tolerance","Self - sufficiency","None of these"], answer:2},
+  {question:"......................... is a self - contained unit where members share a sense of belonging and a common territorial base.", options:["Society","Community","Association","None of these"], answer:1},
+  {question:"is the term used to refer the relationship between human beings and their physical environment", options:["Human physiology","Human ecology","Human environment","None of these"], answer:1},
+  {question:"The change in village community may be seen in .................", options:["Caste system","Jajmani system","Family system","All of these"], answer:3},
+  {question:"Why did villages in India tend to have more autonomy than villages in surrounding countries?", options:["Villages in India were recognized as independent social units, each with their own council of leaders","Each village in India had its own army, which meant that villages had more political autonomy","Villages in India had higher income which meant that villages had more economic autonomy","None of these"], answer:0},
+  {question:"Why are the villages in India witnessing a change in their overall economic activities?", options:["Bigger families and less sources of income","Small agricultural lands with less productivity","After getting educated, the younger generation does not want to stay in the villages","All of these"], answer:3},
+  {question:"In India, which of the following year the Department of Ministry for Women and Child development was formed?", options:["1983","1985","1987","1991"], answer:1},
+  {question:"Which of the following factors responsible for contributing in social change?", options:["Cultural pluralism","Outstanding leadership","Technological development","All of these"], answer:3},
+  {question:"There were several evil social practices like sati, child marriage, ban on widow remarriage, practice of polygamy, etc. which was a matter of debate during.................", options:["17th Century","18th Century","19th Century","20th Century"], answer:2},
+  {question:"Schedule V and VI of the Indian constitution are related to...............", options:["Decide state boundaries between the states","Decide the powers and responsibilities of Panchayati Raj","Protection of rights of tribals","Protection of minorities in the country"], answer:2},
+  {question:"Which one of the following is not the basis of community?", options:["Common locality","Community sentiment","Common political ideology","Common way of life"], answer:2},
+  {question:"Which among the following is the distinctive characteristic of human society?", options:["Capacity to propagate offsprings","Aggressive behaviour","Culture","Self or We feeling"], answer:2},
+  {question:"............................. is a socially defined position in a group or society.", options:["Role","Interaction","Status","Deviance"], answer:2},
+  {question:"Farming is the chief occupation of the people belonging to ......................", options:["The pastoral classes","The agricultural classes","The commercial classes","None of the above"], answer:1},
+  {question:"In an agrarian society, who are living by tilling the lands of others on a crop sharing basis?", options:["Cultivators","Share croppers","Overseers","Seasonal peasants"], answer:1},
+  {question:"Patriarchal society means ......................", options:["a society dominated by men","a society dominated by women","a society where there is equality between men and women","None of these"], answer:0},
+  {question:"The Equal Remuneration Act, of provides that equal wages should be paid to equal work.", options:["1977","1976","1986","2021"], answer:1},
+  {question:"The National Average of child sex ratio number of girl children per thousand boys in the country as per Census 2011 was...", options:["961","944","914","1020"], answer:0},
+  {question:"........................... are those laws that deal with family-related matters such as marriage, divorce, adoption, inheritance, etc.", options:["Family Laws","Law of Inheritance","Religious Laws","State Laws"], answer:0},
+  {question:"Deforestation may reduce the chances of .............................", options:["Rainfall","Soil Erosion","Landslides","All of these"], answer:3},
+  {question:"What is the main significance of sustainable development?", options:["to preserve the natural resources for the needs of the future generation","to exploit the available resource for rapid improvement","to increase the cost of available natural resources","to increase the reservoirs of natural resources"], answer:0},
+  {question:"Which of the following is not a natural resource?", options:["Water","Electricity","Air","Soil"], answer:1},
+  {question:"Which sector is the backbone of Indian economy?", options:["Agriculture sector","Industrial sector","Financial Sector","Tourism Sector"], answer:0},
+  {question:"Which among the following does not belong to welfare schemes for the farmers?", options:["Kisan Credit Card Scheme","SHG Bank Linkage Programme","National Agricultural Insurance Scheme","Employee Referral Scheme"], answer:3},
+  {question:"When was On Farm Water Management Scheme launched?", options:["July 2000","March 2002","March 2004","January 2004"], answer:1},
+
+  // Continue with all other 51-114 questions here...
+  {question:"Which Indian state launched the 'Mission Shakti' scheme?", options:["Gujarat","Odisha","Maharashtra","Karnataka"], answer:1},
+  {question:"What is the purpose of the Pradhan Mantri Awas Yojana?", options:["Affordable housing for all","Free education","Healthcare services","Clean drinking water"], answer:0},
+  {question:"Which programme aims at women empowerment through self-help groups?", options:["MGNREGA","NRLM","PMJDY","Swachh Bharat"], answer:1},
+  {question:"Which of the following is a flagship scheme for rural employment?", options:["PM-KISAN","MGNREGA","Jan Dhan Yojana","Skill India"], answer:1},
+  {question:"The Swachh Bharat Abhiyan focuses primarily on:", options:["Sanitation and cleanliness","Digital literacy","Road construction","Health insurance"], answer:0},
+  {question:"Which ministry runs the National Rural Livelihood Mission?", options:["Ministry of Rural Development","Ministry of Women and Child Development","Ministry of Agriculture","Ministry of Finance"], answer:0},
+  {question:"The term 'Pradhan Mantri' refers to:", options:["A village head","The Prime Minister","A district officer","The President"], answer:1},
+  {question:"Which of these is a direct benefit transfer scheme?", options:["PM-KISAN","MGNREGA","National Pension Scheme","Atal Pension Yojana"], answer:0},
+  {question:"Which scheme supports skill development for rural youth?", options:["Skill India","Swachh Bharat","Digital India","Make in India"], answer:0},
+  {question:"Which of the following is not an agricultural scheme?", options:["PM-KISAN","Pradhan Mantri Fasal Bima Yojana","Ayushman Bharat","Soil Health Card"], answer:2},
+  {question:"What is the aim of the National Social Assistance Programme (NSAP)?", options:["Healthcare for elderly","Financial help to poor","Social security for elderly, widows, and disabled","Education for poor children"], answer:2},
+  {question:"Which sector employs the maximum workforce in India?", options:["Agriculture","Industry","Services","Manufacturing"], answer:0},
+  {question:"Which one is a community development programme?", options:["Jawahar Rozgar Yojana","Jawahar Gram Samriddhi Yojana","Pradhan Mantri Gram Sadak Yojana","National Food Security Mission"], answer:1},
+  {question:"What is the extend of MGNREGA work guarantee?", options:["100 days","120 days","150 days","200 days"], answer:0},
+  {question:"Which Yojna provides crop insurance?", options:["Pradhan Mantri Fasal Bima Yojana","PM-KISAN","Soil Health Card Scheme","National Crop Insurance Programme"], answer:0},
+  {question:"What does the term 'Gram Sabha' mean?", options:["Village assembly","Village head","Local police station","District council"], answer:0},
+  {question:"Which act governs Panchayati Raj Institutions?", options:["73rd Constitutional Amendment Act","74th Constitutional Amendment Act","85th Amendment","None of these"], answer:0},
+  {question:"Which Indian scheme is related to providing electricity to villages?", options:["Deen Dayal Upadhyaya Gram Jyoti Yojana","Saubhagya","UJALA","National Solar Mission"], answer:0},
+  {question:"Which of the following schemes focuses on sanitation?", options:["Swachh Bharat Mission","Jan Dhan Yojana","Skill India","Atmanirbhar Bharat"], answer:0},
+  {question:"Which scheme aims to ensure food security for the poor?", options:["National Food Security Act","PM Awas Yojana","Pradhan Mantri Ujjwala Yojana","MGNREGA"], answer:0},
+  {question:"The Ministry of Rural Development is responsible for which of these?", options:["MGNREGA","Smart Cities Mission","Digital India","Make in India"], answer:0},
+  {question:"Which scheme is aimed at financial inclusion?", options:["Jan Dhan Yojana","Skill India","Digital India","Ayushman Bharat"], answer:0},
+  {question:"Which Indian poverty alleviation programme focuses on self-employment?", options:["Swarnjayanti Gram Swarozgar Yojana","MGNREGA","PM-KISAN","PMJDY"], answer:0},
+  {question:"What is the purpose of Soil Health Card scheme?", options:["To improve soil fertility","To provide credit to farmers","To insure crops","To promote organic farming"], answer:0},
+  {question:"When was the National Rural Road Development Program launched?", options:["2000","2005","2010","2015"], answer:2},
+  {question:"Which one of the following is the correct objective of National Social Assistance Programme?", options:["To provide social security to elderly, widows and disabled","To provide food security","To provide employment","To provide education"], answer:0},
+  {question:"Which of the following do not come under social welfare schemes?", options:["Universal Basic Income","Pradhan Mantri Ujjwala Yojana","MGNREGA","Jan Dhan Yojana"], answer:0},
+  {question:"Which of these is a cash transfer scheme?", options:["PM-KISAN","MGNREGA","Soil Health Card","National Rural Drinking Water Programme"], answer:0},
+  {question:"Which are the core components of sustainable development?", options:["Economic, social and environmental","Industrial, agricultural and educational","Health, employment and infrastructure","All of these"], answer:0},
+  {question:"Which sector contributes the highest to India's GDP?", options:["Services","Agriculture","Industry","Manufacturing"], answer:0},
+  {question:"Which is the main source of irrigation in India?", options:["Canal","Tank","Tube well","Rain"], answer:3},
+  {question:"What is the main source of livelihood for rural population in India?", options:["Agriculture","Manufacturing","Service sector","Trade"], answer:0},
+  {question:"Which one is not a feature of rural society?", options:["Close- knit social groups","High levels of stratification","Formal social control","High level of anonymity"], answer:3},
+  {question:"Which of the following affects rural development?", options:["Infrastructure","Health and education","Agriculture productivity","All of these"], answer:3},
+  {question:"What is the objective of National Rural Livelihoods Mission?", options:["To promote self-employment","To provide employment","To improve agricultural productivity","To provide health care"], answer:0},
+  {question:"Which Indian state implemented the first Panchayat Raj system?", options:["Maharashtra","Kerala","Bihar","Rajasthan"], answer:3},
+  {question:"Which of these contribute to rural poverty?", options:["Landlessness","Unemployment","Lack of education","All of these"], answer:3},
+  {question:"Which of the following is a tribal welfare scheme?", options:["Vanbandhu Kalyan Yojana","MGNREGA","Pradhan Mantri Ujjwala Yojana","Jan Dhan Yojana"], answer:0},
+  {question:"Who is the architect of Panchayati Raj System?", options:["Mahatma Gandhi","Jawaharlal Nehru","Balwantrai Mehta","Sardar Patel"], answer:2},
+  {question:"What is the focus of Mahatma Gandhi National Rural Employment Guarantee Act?", options:["Employment guarantee","Healthcare","Education","Irrigation"], answer:0},
+  {question:"Which government scheme aims to provide LPG connections to poor households?", options:["Pradhan Mantri Ujjwala Yojana","Jan Dhan Yojana","Atal Pension Yojana","Skill India"], answer:0},
+  {question:"Which one of the following schemes provide microfinancing for women?", options:["NRLM","MGNREGA","PM-KISAN","Ayushman Bharat"], answer:0}
+];
+
+let quiz = [];
+let currentIndex = 0;
+let score = 0;
+let userAnswers = [];
+let timerInterval;
+
+function shuffle(array) {
+  for(let i=array.length-1; i>0; i--) {
+    let j = Math.floor(Math.random()* (i+1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function startTimer(duration, display) {
+  let timer = duration;
+  timerInterval = setInterval(() => {
+    let minutes = Math.floor(timer / 60);
+    let seconds = timer % 60;
+    display.textContent = `Time Remaining: ${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    if(--timer < 0) {
+      clearInterval(timerInterval);
+      finishQuiz();
+    }
+  }, 1000);
+  return timerInterval;
+}
+
+function startQuiz() {
+  document.getElementById('startBtnWrapper').style.display = 'none';
+  document.getElementById('timer').style.display = 'block';
+  document.getElementById('progress').style.display = 'block';
+  document.getElementById('questionBox').style.display = 'block';
+  document.getElementById('reviewBox').style.display = 'none';
+
+  quiz = [...questions];
+  shuffle(quiz);
+  quiz = quiz.slice(0,40);
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  startTimer(20*60, document.getElementById('timer'));
+  showQuestion();
+}
+
+function showQuestion() {
+  let q = quiz[currentIndex];
+  let questionBox = document.getElementById('questionBox');
+  let progress = document.getElementById('progress');
+  progress.textContent = `Question ${currentIndex+1} of ${quiz.length}`;
+
+  let html = `<div class="question"><strong>Q${currentIndex+1}.</strong> ${q.question}</div><div class="options">`;
+  q.options.forEach((option, idx) => {
+    html += `<input type="radio" id="option${idx}" name="option" value="${idx}" ${userAnswers[currentIndex]===idx ? 'checked' : ''}>`;
+    html += `<label for="option${idx}">${option}</label>`;
+  });
+  html += `</div><button onclick="submitAnswer()">Submit & Next</button>`;
+  questionBox.innerHTML = html;
+}
+
+function submitAnswer() {
+  const selected = document.querySelector('input[name="option"]:checked');
+  if(!selected) {
+    alert("Please select an answer before proceeding.");
+    return;
+  }
+  userAnswers[currentIndex] = parseInt(selected.value);
+  if(userAnswers[currentIndex] === quiz[currentIndex].answer) {
+    score++;
+  }
+  currentIndex++;
+  if(currentIndex < quiz.length) {
+    showQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('timer').style.display = 'none';
+  document.getElementById('progress').style.display = 'none';
+  document.getElementById('questionBox').style.display = 'none';
+  let reviewBox = document.getElementById('reviewBox');
+  reviewBox.style.display = 'block';
+  let html = `<div class="result">You scored ${score} out of ${quiz.length}.</div><button onclick="showReview()">Review Questions</button>`;
+  reviewBox.innerHTML = html;
+}
+
+function showReview() {
+  let reviewBox = document.getElementById('reviewBox');
+  let html = '';
+  quiz.forEach((q,i) => {
+    let userAnswer = userAnswers[i];
+    let correctAnswer = q.answer;
+    html += `<hr><div><strong>Q${i+1}:</strong> ${q.question}</div>`;
+    q.options.forEach((opt,j) => {
+      let mark = '';
+      if(j === userAnswer) mark += userAnswer === correctAnswer ? ' ✔️' : ' ❌';
+      if(j === correctAnswer) mark += ' (Correct)';
+      html += `<div class="${j===correctAnswer?'correct': j === userAnswer?'wrong':''}">${opt}${mark}</div>`;
+    });
+  });
+  html += `<br><button onclick="restartQuiz()">Retake Quiz</button>`;
+  reviewBox.innerHTML = html;
+}
+
+function restartQuiz() {
+  document.getElementById('reviewBox').style.display = 'none';
+  document.getElementById('startBtnWrapper').style.display = 'block';
+  score = 0;
+  currentIndex = 0;
+  userAnswers = [];
+  document.getElementById('timer').style.display = 'none';
+  document.getElementById('progress').style.display = 'none';
+  document.getElementById('questionBox').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
